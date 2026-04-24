@@ -5,9 +5,9 @@ A production-ready template combining **FastAPI** and **Pydantic AI** to build s
 ## 🚀 Features
 
 - **Pydantic AI Integration**: Leverages Pydantic AI for structured, type-safe agent interactions.
-- **FastAPI Backend**: Modern, high-performance API with automatic OpenAPI documentation.
+- **FastAPI Backend**: Modern, high-performance API with automatic OpenAPI documentation and CORS enabled.
 - **Stateful Chat**: Supports conversation history for contextual AI responses.
-- **OpenRouter Support**: Simplified model string access (`openrouter:mistralai/mistral-nemo`).
+- **Frontend Dashboard**: Includes a sleek, responsive HTML/JS frontend to interact with the agent.
 - **Interactive CLI**: A polished terminal chat client powered by **Rich**.
 - **Modern Python**: Built with Python 3.13+ and `uv`.
 
@@ -24,28 +24,32 @@ uv sync
 ```
 
 2. **Configure Environment**:
-Create a `.env` file in the root directory:
-```env
-OPENROUTER_API_KEY=your_key_here
+Copy the example environment file and add your OpenRouter key:
+```bash
+cp .env.example .env
 ```
+Update `.env` with your `OPENROUTER_API_KEY`.
 
 ## 🏃 Running the Project
+
+### FastAPI Server (Production/API)
+Start the API with live reload:
+```bash
+uv run fastapi dev --port 1289
+```
+
+The API will be available at:
+- **Server**: [http://127.0.0.1:1289](http://127.0.0.1:1289)
+- **Documentation**: [http://127.0.0.1:1289/docs](http://127.0.0.1:1289/docs)
+
+### Frontend Chat Dashboard
+Simply open **`index.html`** in your browser. (Note: The backend must be running on port `1289` for the frontend to connect).
 
 ### Interactive CLI Chat
 Experience the agent directly in your terminal:
 ```bash
 uv run python agent/chat_agent.py
 ```
-
-### FastAPI Server
-Start the API with live reload:
-```bash
-uv run fastapi dev
-```
-
-The API will be available at:
-- **Server**: [http://127.0.0.1:8000](http://127.0.0.1:8000)
-- **Documentation**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 ## 📡 API Endpoints
 
@@ -60,19 +64,13 @@ Send a message and receive a stateful response.
 }
 ```
 
-**Response:**
-```json
-{
-  "response": "Hi there! How can I help you today?",
-  "new_history": [...]
-}
-```
-
 ## 🏗️ Project Structure
 
 - `main.py`: FastAPI application and route definitions.
+- `index.html`: Responsive frontend dashboard.
 - `agent/`:
     - `setup.py`: Shared agent configuration.
     - `chat_agent.py`: Interactive CLI chat implementation.
     - `basic_agent.py`: Simple stateless agent example.
 - `pyproject.toml`: Project metadata and dependencies.
+- `.env.example`: Template for environment variables.
